@@ -1,0 +1,10 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System;
+using ControleFinanceiro.Factories;
+using ControleFinanceiro.Models;
+using ControleFinanceiro.BD;
+var factory = new DbContextFactory();
+using var db = factory.CreateDbContext(args);
+Console.WriteLine("Aplicação de Controle Financeiro");
+db.Add(new Pessoa { Nome = "João", Salario = 5000.00m });
+await db.SaveChangesAsync();
